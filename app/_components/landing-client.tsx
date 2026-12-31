@@ -251,7 +251,7 @@ export default function LandingClient({ initialTemplates }: { initialTemplates: 
         <div className="mt-6 flex flex-wrap justify-center sm:justify-start gap-x-4 gap-y-2 text-sm text-gray-500">
           <span>More sites:</span>
           {FOOTER_SITES.map((site) => (
-            <a key={site} href={`https://${site}`} className="underline">{site}</a>
+            <a key={site} href={`https://${site}`} target="_blank" rel="noopener" className="underline">{site}</a>
           ))}
         </div>
       </footer>
