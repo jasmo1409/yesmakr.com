@@ -28,7 +28,7 @@ for (const [key, t] of Object.entries(TEMPLATES)) {
 }
 
 // Pages that must always be in the build
-for (const f of ['index.html', 'ask.html', 'create.html', '404.html', 'privacy.html', 'og.png', 'track.js', '_redirects'])
+for (const f of ['index.html', 'ask.html', 'create.html', '404.html', 'privacy.html', 'valentines.html', 'sitemap.xml', 'robots.txt', 'og.png', 'og-valentines.png', 'og-bella-notte-valentines.png', 'track.js', '_redirects'])
   if (!existsSync(join('out', f))) errors.push(`out/${f} is missing`);
 
 // Every demo page is tracked

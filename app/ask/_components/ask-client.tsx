@@ -195,7 +195,7 @@ export default function AskClient({ templateId, questionText, paletteId, fontId,
             const spots = [
               { left: 8, top: 14 }, { left: 82, top: 10 }, { left: 24, top: 70 },
               { left: 68, top: 60 }, { left: 46, top: 8 }, { left: 90, top: 46 },
-              { left: 6, top: 48 }, { left: 54, top: 80 }, { left: 34, top: 36 },
+              { left: 6, top: 48 }, { left: 54, top: 80 }, { left: 12, top: 29 },
               { left: 74, top: 86 },
             ];
             return field.map((emoji: string, i: number) => {

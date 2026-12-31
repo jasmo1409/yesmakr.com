@@ -21,10 +21,11 @@ const LAST_DAY: Record<TemplateId, LastDay | null> = {
   secretsanta: yearly(12, 24),
   christmas: yearly(12, 25),
   newyearseve: yearly(12, 31),
-  love: yearly(2, 14), // Valentine's Day; all year otherwise, see ALL_YEAR
+  valentines: yearly(2, 14),
   // Films in cinemas from 18 December 2026. The end date is an estimate.
   dune: once(2027, 1, 31),
   doomsday: once(2027, 1, 31),
+  love: null,
   gym: null,
   movie: null,
   food: null,
@@ -34,6 +35,10 @@ const LAST_DAY: Record<TemplateId, LastDay | null> = {
 
 /** Templates that fit any day, in the order to show them. */
 const ALL_YEAR: TemplateId[] = ['love', 'gym', 'movie', 'food', 'friendship', 'custom'];
+
+/** Valentine's Day is the main campaign, so it leads from 1 January until the day itself. */
+const isPinned = (id: TemplateId, now: Date) =>
+  id === 'valentines' && (now.getMonth() === 0 || (now.getMonth() === 1 && now.getDate() <= 14));
 
 function daysUntil(id: TemplateId, now: Date): number {
   const lastDay = LAST_DAY[id];
@@ -48,6 +53,7 @@ function daysUntil(id: TemplateId, now: Date): number {
 /** Occasions coming up first (soonest at the top), then all-year templates, then the rest by next date. */
 export function sortByDate(now: Date): TemplateConfig[] {
   const rank = (id: TemplateId): [number, number] => {
+    if (isPinned(id, now)) return [-1, 0];
     const days = daysUntil(id, now);
     if (days <= LEAD_DAYS) return [0, days];
     const allYear = ALL_YEAR.indexOf(id);
