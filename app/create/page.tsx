@@ -5,9 +5,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Copy, Check, Eye, Palette, Type, Sparkles, ExternalLink, Smile } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { TEMPLATES, EMOJI_OPTIONS, getTemplate, getPalette, getFont, buildShareUrl } from '@/lib/templates';
+import { EMOJI_OPTIONS, getTemplate, getPalette, getFont, buildShareUrl } from '@/lib/templates';
 import type { TemplateId, TemplateConfig, PaletteOption } from '@/lib/templates';
 import { track } from '@/lib/track';
+import { sortByDate } from '@/lib/template-order';
 
 export default function CreatePageWrapper() {
   return (
@@ -30,6 +31,7 @@ function CreatePage() {
   const [selectedPalette, setSelectedPalette] = useState('');
   const [selectedEmoji, setSelectedEmoji] = useState('');
   const [copied, setCopied] = useState(false);
+  const [templates] = useState(() => sortByDate(new Date()));
   const [showPreview, setShowPreview] = useState(false);
 
   const template = useMemo(() => getTemplate(selectedTemplate), [selectedTemplate]);
@@ -121,7 +123,7 @@ function CreatePage() {
                 Choose Template
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {Object.values(TEMPLATES ?? {}).map((t: TemplateConfig) => (
+                {templates.map((t: TemplateConfig) => (
                   <button
                     key={t?.id}
                     onClick={() => setSelectedTemplate(t?.id)}

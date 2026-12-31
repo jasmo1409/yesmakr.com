@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Heart, Dumbbell, Pizza, Film, PawPrint, Sparkles, Zap, Wand2, Ghost, Drumstick, UtensilsCrossed, ShoppingBag, TreePine, Store, Gift, Sun, Swords, PartyPopper } from 'lucide-react';
 import Link from 'next/link';
 import type { TemplateConfig, TemplateId } from '@/lib/templates';
+import { sortByDate } from '@/lib/template-order';
 
 const TEMPLATE_ICONS: Record<TemplateId, React.ReactNode> = {
   love: <Heart className="w-8 h-8" />,
@@ -63,7 +64,9 @@ const CARD_BG_LIGHT: Record<TemplateId, string> = {
   custom: 'bg-slate-50',
 };
 
-export default function LandingClient({ templates }: { templates: TemplateConfig[] }) {
+export default function LandingClient({ initialTemplates }: { initialTemplates: TemplateConfig[] }) {
+  const [templates, setTemplates] = useState(initialTemplates);
+  useEffect(() => setTemplates(sortByDate(new Date())), []);
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
 
   return (
