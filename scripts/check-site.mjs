@@ -1,5 +1,5 @@
 // Runs at the end of `npm run build`. A failure here stops Cloudflare from deploying.
-import { existsSync, readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -28,8 +28,12 @@ for (const [key, t] of Object.entries(TEMPLATES)) {
 }
 
 // Pages that must always be in the build
-for (const f of ['index.html', 'ask.html', 'create.html', '404.html', '_redirects'])
+for (const f of ['index.html', 'ask.html', 'create.html', '404.html', 'privacy.html', 'og.png', 'track.js', '_redirects'])
   if (!existsSync(join('out', f))) errors.push(`out/${f} is missing`);
+
+// Every demo page is tracked
+for (const f of readdirSync('public').filter((n) => n.endsWith('.html')))
+  if (!readFileSync(join('public', f), 'utf8').includes('src="/track.js"')) errors.push(`public/${f} does not load /track.js`);
 
 // Every short link leads somewhere real
 const seen = new Set();

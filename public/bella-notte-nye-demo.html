@@ -4,6 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Bella Notte — New Year's Eve Dinner for Two</title>
+<meta name="description" content="A New Year's Eve dinner invitation with a No button that runs away." />
+<meta property="og:title" content="Bella Notte — New Year's Eve Dinner for Two" />
+<meta property="og:description" content="A New Year's Eve dinner invitation with a No button that runs away." />
+<meta property="og:image" content="https://yesmakr.com/og.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<script src="/track.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
@@ -283,14 +290,17 @@
     <div class="big">🎆</div>
     <h2>Here's to us!</h2>
     <p>Your New Year's Eve table for two is waiting. Let's toast to midnight together.</p>
-    <a class="btn-book" id="bookBtn" href="#" target="_blank" rel="noopener">Book our NYE table →</a>
+    <a class="btn-book" id="bookBtn" href="#">Book our NYE table →</a>
     <button class="replay" id="replayBtn">↺ replay demo</button>
   </div>
 
-  <div class="made">A branded demo by <b>YesMakr</b> · bellanotte.com</div>
+  <div class="made">A branded demo by <b>YesMakr</b></div>
 
 <script>
 (function () {
+  function send(name, extra) {
+    if (window.ymTrack) window.ymTrack(name, Object.assign({ template: 'bella-notte-nye-demo' }, extra));
+  }
   var EMOJIS = ['🥂','🎆','🎇','✨','🍾','⭐','🎉','🕛'];
   var SPOTS = [
     {l:8,t:16},{l:84,t:12},{l:22,t:72},{l:70,t:64},{l:46,t:9},
@@ -319,7 +329,8 @@
 
   function dodge() {
     dodges++;
-    var vw = window.innerWidth, vh = window.innerHeight;
+    if (dodges === 1) send('no_attempt');
+    var vw = window.innerWidth, vh = window.innerHeight - (window.ymBannerHeight || 0);
     var bw = noBtn.offsetWidth || 140, bh = noBtn.offsetHeight || 50;
     var pad = 16;
     var yesRect = yesBtn.getBoundingClientRect();
@@ -364,7 +375,12 @@
     celebrate_el.classList.add('show');
     makeRain();
   }
-  yesBtn.addEventListener('click', celebrate);
+  yesBtn.addEventListener('click', function () { send('yes_click', { no_attempts: dodges }); celebrate(); });
+  document.getElementById('bookBtn').addEventListener('click', function (e) {
+    e.preventDefault();
+    send('booking_click');
+    this.textContent = 'Opens your booking page ✓';
+  });
 
   document.getElementById('replayBtn').addEventListener('click', function () { window.location.reload(); });
 })();

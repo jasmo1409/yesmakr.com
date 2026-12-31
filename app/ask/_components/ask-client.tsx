@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getTemplate, getPalette, getFont } from '@/lib/templates';
 import type { PaletteOption } from '@/lib/templates';
+import { track } from '@/lib/track';
 
 interface AskClientProps {
   templateId: string;
@@ -58,7 +59,11 @@ export default function AskClient({ templateId, questionText, paletteId, fontId,
 
   // Share the current question with friends (native share sheet, clipboard fallback)
   const handleShare = useCallback(async () => {
-    const url = typeof window !== 'undefined' ? window.location.href : '';
+    const link = new URL(window.location.href);
+    link.searchParams.delete('p');
+    link.searchParams.set('via', 'share');
+    const url = link.toString();
+    track('share_click', { template: template.id });
     const shareData = { title: 'yesmakr', text: question, url };
     try {
       if (typeof navigator !== 'undefined' && navigator.share) {
@@ -77,12 +82,13 @@ export default function AskClient({ templateId, questionText, paletteId, fontId,
     } catch {
       // ignore
     }
-  }, [question]);
+  }, [question, template]);
 
   const getRandomPosition = useCallback(() => {
     // Fixed-viewport coordinates for the top-left corner of the No button.
     const vw = typeof window !== 'undefined' ? window.innerWidth : 360;
-    const vh = typeof window !== 'undefined' ? window.innerHeight : 640;
+    // Keep the button clear of the cookie banner.
+    const vh = typeof window !== 'undefined' ? window.innerHeight - (window.ymBannerHeight ?? 0) : 640;
     const noRect = noButtonRef?.current?.getBoundingClientRect();
     const btnWidth = noRect?.width ? noRect.width : 120;
     const btnHeight = noRect?.height ? noRect.height : 56;
@@ -123,17 +129,19 @@ export default function AskClient({ templateId, questionText, paletteId, fontId,
     if (celebrated) return;
     const newCount = dodgeCount + 1;
     setDodgeCount(newCount);
+    if (newCount === 1) track('no_attempt', { template: template.id });
     if (newCount >= MAX_DODGES) {
       // Button becomes Yes after max dodges — snap back to a stable, tappable spot
       setNoPos(null);
       return;
     }
     setNoPos(getRandomPosition());
-  }, [dodgeCount, celebrated, getRandomPosition]);
+  }, [dodgeCount, celebrated, getRandomPosition, template]);
 
   const triggerCelebration = useCallback(() => {
     if (celebrated) return;
     setCelebrated(true);
+    track('yes_click', { template: template.id, no_attempts: dodgeCount });
     const emojis = celebrationEmojis ?? ['🎉'];
     const particles: Array<{ id: number; emoji: string; left: number; delay: number; duration: number; size: number }> = [];
     for (let i = 0; i < 50; i++) {
@@ -147,7 +155,7 @@ export default function AskClient({ templateId, questionText, paletteId, fontId,
       });
     }
     setEmojiRain(particles);
-  }, [celebrated, celebrationEmojis]);
+  }, [celebrated, celebrationEmojis, dodgeCount, template]);
 
   const handleYes = useCallback(() => {
     triggerCelebration();
@@ -417,14 +425,14 @@ export default function AskClient({ templateId, questionText, paletteId, fontId,
         </span>
       ))}
 
-      {/* Made with AskMe watermark */}
+      {/* Made with YesMakr watermark */}
       <div className="absolute bottom-4 left-0 right-0 text-center">
         <a
           href="/"
           className="text-xs font-medium transition-opacity hover:opacity-100"
           style={{ color: palette?.muted ?? '#999', opacity: 0.5 }}
         >
-          Made with 💘 AskMe
+          Made with 💬 YesMakr
         </a>
       </div>
     </div>

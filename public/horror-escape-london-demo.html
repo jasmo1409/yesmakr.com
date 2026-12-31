@@ -4,6 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Horror Escape London — Dare to Survive?</title>
+<meta name="description" content="An escape room challenge with a No button that runs away." />
+<meta property="og:title" content="Horror Escape London — Dare to Survive?" />
+<meta property="og:description" content="An escape room challenge with a No button that runs away." />
+<meta property="og:image" content="https://yesmakr.com/og.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<script src="/track.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -274,14 +281,17 @@
     <div class="big">🎃</div>
     <h2>You’re braver than most…</h2>
     <p>Welcome, challenger. Your nightmare awaits.</p>
-    <a class="btn-book" id="bookBtn" href="https://www.horrorescape.co.uk" target="_blank" rel="noopener">Book Your Experience →</a>
+    <a class="btn-book" id="bookBtn" href="#">Book Your Experience →</a>
     <button class="replay" id="replayBtn">↺ replay demo</button>
   </div>
 
-  <div class="made">A branded demo by <b>YesMakr</b> · horrorescape.co.uk</div>
+  <div class="made">A branded demo by <b>YesMakr</b></div>
 
 <script>
 (function () {
+  function send(name, extra) {
+    if (window.ymTrack) window.ymTrack(name, Object.assign({ template: 'horror-escape-london-demo' }, extra));
+  }
   var EMOJIS = ['👻','🎃','🕷️','🕸️','💀','🦇'];
   // Explicit scattered positions (percent) so the layout is stable everywhere.
   var SPOTS = [
@@ -312,7 +322,8 @@
 
   function dodge() {
     dodges++;
-    var vw = window.innerWidth, vh = window.innerHeight;
+    if (dodges === 1) send('no_attempt');
+    var vw = window.innerWidth, vh = window.innerHeight - (window.ymBannerHeight || 0);
     var bw = noBtn.offsetWidth || 140, bh = noBtn.offsetHeight || 50;
     var pad = 16;
     var yesRect = yesBtn.getBoundingClientRect();
@@ -360,7 +371,12 @@
     celebrate_el.classList.add('show');
     makeRain();
   }
-  yesBtn.addEventListener('click', celebrate);
+  yesBtn.addEventListener('click', function () { send('yes_click', { no_attempts: dodges }); celebrate(); });
+  document.getElementById('bookBtn').addEventListener('click', function (e) {
+    e.preventDefault();
+    send('booking_click');
+    this.textContent = 'Opens your booking page ✓';
+  });
 
   // ----- Replay (demo convenience) -----
   document.getElementById('replayBtn').addEventListener('click', function () {

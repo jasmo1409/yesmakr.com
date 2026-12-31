@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { TEMPLATES, EMOJI_OPTIONS, getTemplate, getPalette, getFont, buildShareUrl } from '@/lib/templates';
 import type { TemplateId, TemplateConfig, PaletteOption } from '@/lib/templates';
+import { track } from '@/lib/track';
 
 export default function CreatePageWrapper() {
   return (
@@ -69,18 +70,19 @@ function CreatePage() {
 
   const fullUrl = useMemo(() => {
     if (typeof window === 'undefined') return '';
-    return `${window?.location?.origin ?? ''}${shareUrl}`;
+    return `${window?.location?.origin ?? ''}${shareUrl}&via=create`;
   }, [shareUrl]);
 
   const handleCopy = useCallback(async () => {
+    track('link_copy', { template: selectedTemplate });
     try {
-      const url = `${window?.location?.origin ?? ''}${shareUrl}`;
+      const url = `${window?.location?.origin ?? ''}${shareUrl}&via=create`;
       await navigator?.clipboard?.writeText?.(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
       // fallback
-      const url = `${window?.location?.origin ?? ''}${shareUrl}`;
+      const url = `${window?.location?.origin ?? ''}${shareUrl}&via=create`;
       const textarea = document.createElement('textarea');
       textarea.value = url;
       document.body.appendChild(textarea);
@@ -90,7 +92,7 @@ function CreatePage() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
-  }, [shareUrl]);
+  }, [shareUrl, selectedTemplate]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-purple-50">
