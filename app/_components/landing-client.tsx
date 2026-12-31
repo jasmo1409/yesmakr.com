@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Heart, Dumbbell, Pizza, Film, PawPrint, Sparkles, Zap, Wand2, Ghost, Drumstick, UtensilsCrossed, ShoppingBag, TreePine, Store, Gift, Sun, Swords, PartyPopper } from 'lucide-react';
+import { ArrowRight, Heart, Dumbbell, Pizza, Film, PawPrint, Sparkles, Zap, Wand2, Ghost, Drumstick, UtensilsCrossed, ShoppingBag, TreePine, Store, Gift, Sun, Swords, PartyPopper, Mail } from 'lucide-react';
 import Link from 'next/link';
 import type { TemplateConfig, TemplateId } from '@/lib/templates';
 import { sortByDate } from '@/lib/template-order';
 
 const TEMPLATE_ICONS: Record<TemplateId, React.ReactNode> = {
   love: <Heart className="w-8 h-8" />,
+  valentines: <Mail className="w-8 h-8" />,
   gym: <Dumbbell className="w-8 h-8" />,
   food: <Pizza className="w-8 h-8" />,
   movie: <Film className="w-8 h-8" />,
@@ -28,6 +29,7 @@ const TEMPLATE_ICONS: Record<TemplateId, React.ReactNode> = {
 
 const CARD_GRADIENTS: Record<TemplateId, string> = {
   love: 'from-pink-500 to-rose-600',
+  valentines: 'from-red-500 to-red-800',
   gym: 'from-orange-500 to-red-600',
   food: 'from-amber-400 to-orange-500',
   movie: 'from-purple-500 to-indigo-600',
@@ -47,6 +49,7 @@ const CARD_GRADIENTS: Record<TemplateId, string> = {
 
 const CARD_BG_LIGHT: Record<TemplateId, string> = {
   love: 'bg-rose-50',
+  valentines: 'bg-red-50',
   gym: 'bg-orange-50',
   food: 'bg-amber-50',
   movie: 'bg-purple-50',
@@ -240,7 +243,7 @@ export default function LandingClient({ initialTemplates }: { initialTemplates: 
             <span className="font-display font-bold text-gray-700">YesMakr</span>
           </div>
           <p className="text-sm text-gray-500">
-            Made for fun questions ✨ · <Link href="/privacy" className="underline">Privacy</Link>
+            Made for fun questions ✨ · <Link href="/valentines" className="underline">Valentine&apos;s Day</Link> · <Link href="/privacy" className="underline">Privacy</Link>
           </p>
         </div>
       </footer>

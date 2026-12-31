@@ -1,4 +1,4 @@
-export type TemplateId = 'love' | 'gym' | 'food' | 'movie' | 'friendship' | 'halloween' | 'friendsgiving' | 'thanksgiving' | 'blackfriday' | 'christmas' | 'christmasmarket' | 'secretsanta' | 'dune' | 'doomsday' | 'newyearseve' | 'custom';
+export type TemplateId = 'love' | 'valentines' | 'gym' | 'food' | 'movie' | 'friendship' | 'halloween' | 'friendsgiving' | 'thanksgiving' | 'blackfriday' | 'christmas' | 'christmasmarket' | 'secretsanta' | 'dune' | 'doomsday' | 'newyearseve' | 'custom';
 
 export interface PaletteOption {
   id: string;
@@ -65,6 +65,21 @@ export const TEMPLATES: Record<TemplateId, TemplateConfig> = {
       { id: 'deep-red', name: 'Deep Red', bg: '#1A0000', bgGradientFrom: '#2D0A0A', bgGradientTo: '#1A0000', primary: '#EF4444', primaryForeground: '#FFFFFF', secondary: '#7F1D1D', secondaryForeground: '#FCA5A5', text: '#FEE2E2', muted: '#991B1B', accent: '#F87171', font: 'playfair' },
       { id: 'lavender-love', name: 'Lavender', bg: '#F5F0FF', bgGradientFrom: '#EDE4FF', bgGradientTo: '#F5F0FF', primary: '#A855F7', primaryForeground: '#FFFFFF', secondary: '#E9D5FF', secondaryForeground: '#6B21A8', text: '#3B0764', muted: '#C4B5FD', accent: '#C084FC', font: 'dancing' },
       { id: 'blush', name: 'Blush', bg: '#FFF5F5', bgGradientFrom: '#FFE8E8', bgGradientTo: '#FFF5F5', primary: '#F43F5E', primaryForeground: '#FFFFFF', secondary: '#FFD1D1', secondaryForeground: '#BE123C', text: '#500724', muted: '#FDA4AF', accent: '#FB7185', font: 'pacifico' },
+    ],
+  },
+  valentines: {
+    id: 'valentines',
+    emoji: '💌',
+    label: "Valentine's Day",
+    defaultQuestion: 'Will you be my Valentine? 💌',
+    celebrationEmojis: ['💌', '❤️', '🌹', '💘', '🍫', '💋', '🥂', '💐', '🧸', '✨'],
+    celebrationMessage: "It's a date! 💌",
+    defaultPalette: 'cherry',
+    palettes: [
+      { id: 'cherry', name: 'Cherry', bg: '#FFF1EE', bgGradientFrom: '#FFD9D6', bgGradientTo: '#FFF4EC', primary: '#B80F2E', primaryForeground: '#FFFFFF', secondary: '#FFFFFF', secondaryForeground: '#8A0B22', text: '#4A0713', muted: '#A33A4C', accent: '#E5484D', font: 'playfair' },
+      { id: 'candlelit-valentine', name: 'Candlelit', bg: '#2A0710', bgGradientFrom: '#4A0D1C', bgGradientTo: '#22050C', primary: '#F0B75B', primaryForeground: '#2A0710', secondary: '#7A2035', secondaryForeground: '#FFE9D2', text: '#FFEFE0', muted: '#E2A9A0', accent: '#F6CF8B', font: 'greatvibes' },
+      { id: 'pinkpop', name: 'Pink Pop', bg: '#FF5C8A', bgGradientFrom: '#FF4F81', bgGradientTo: '#FF86A8', primary: '#FFF27A', primaryForeground: '#5A0A2A', secondary: '#8E0F45', secondaryForeground: '#FFFFFF', text: '#3F0420', muted: '#5A0A2A', accent: '#FFFFFF', font: 'fredoka' },
+      { id: 'lovenote', name: 'Love Note', bg: '#FBF3E4', bgGradientFrom: '#F6E8CF', bgGradientTo: '#FDF8EE', primary: '#9E2B25', primaryForeground: '#FFFFFF', secondary: '#E3CFAE', secondaryForeground: '#4B2A1A', text: '#3A2015', muted: '#7D5A45', accent: '#C8553D', font: 'dancing' },
     ],
   },
   gym: {
