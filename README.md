@@ -2,69 +2,19 @@
 
 Fun interactive Yes/No question pages with dodging No buttons.
 
-## Cloudflare Workers Deployment
+## Deployment
 
-### Prerequisites
-- Node.js 18+
-- A Cloudflare account
-- `yesmakr.com` domain added to Cloudflare
+Every push to `main` is built and published to yesmakr.com by Cloudflare Workers Builds
+(Worker `yesmakr-com`). No manual deploy is needed.
 
-### Quick Start
+`npm run build` type-checks the code, builds `out/`, then runs `scripts/check-site.mjs`,
+which checks templates, palettes, fonts, short links and demo pages. If any step fails,
+Cloudflare does not deploy and the live site stays as it was.
 
-```bash
-# 1. Install dependencies
-npm install
+To undo a release, revert the commit on `main`, or roll back in Cloudflare:
+Workers & Pages > yesmakr-com > Deployments.
 
-# 2. Build the static site
-npm run build
-# This produces the ./out directory
-
-# 3. Deploy to Cloudflare Workers (manual)
-npx wrangler deploy
-```
-
-### Cloudflare Dashboard Setup (GitHub Auto-Deploy)
-
-1. **Create a GitHub repo** and push this code to it.
-
-2. **Connect to Cloudflare:**
-   - Cloudflare Dashboard → Workers & Pages → Create application → Connect to Git
-   - Select your GitHub repo
-
-3. **Configure Build Settings:**
-   - Navigate to: Workers & Pages → yesmakr → Settings → Builds
-   
-   | Field | Value |
-   |-------|-------|
-   | **Build command** | `npm run build` |
-   | **Deploy command** | `npx wrangler deploy` ⚠️ **CRITICAL** |
-   | **Production branch** | `master` or `main` |
-
-   > ⚠️ **The deploy command MUST be `npx wrangler deploy`**, not `npm run build`.
-   > If set to `npm run build`, builds will succeed (green ✅) but the site never updates.
-
-4. **Save and test** — push a commit, verify deployment shows "Production" label.
-
-### wrangler.jsonc
-
-The `name` field in `wrangler.jsonc` **must exactly match** your Worker name in the Cloudflare dashboard:
-
-```jsonc
-{
-  "name": "yesmakr",           // ← Must match your Worker name exactly
-  "compatibility_date": "2024-09-23",
-  "assets": {
-    "directory": "./out"       // ← Next.js static export output
-  }
-}
-```
-
-### Custom Domain (yesmakr.com)
-
-After the Worker is deployed:
-1. Cloudflare Dashboard → Workers & Pages → yesmakr → Settings → Domains & Routes
-2. Add `yesmakr.com` as a custom domain
-3. Cloudflare handles DNS automatically since the domain is already on Cloudflare
+`out/` is generated, so it is not committed. Edit `public/` instead.
 
 ### Local Development
 

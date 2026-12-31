@@ -1,7 +1,7 @@
 {
-  // IMPORTANT: Change "name" to match YOUR Worker name in Cloudflare dashboard.
-  // If it doesn't match, Cloudflare creates a NEW worker instead of updating your live site.
-  "name": "yesmakr",
+  // "yesmakr-com" is the Worker that serves yesmakr.com.
+  // A different name here makes a manual deploy update another Worker, not the live site.
+  "name": "yesmakr-com",
   "compatibility_date": "2024-09-23",
   "assets": {
     "directory": "./out"

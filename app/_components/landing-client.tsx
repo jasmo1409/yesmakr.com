@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Heart, Dumbbell, Pizza, Film, PawPrint, Sparkles, Zap, Wand2, Ghost, Drumstick, UtensilsCrossed, ShoppingBag, TreePine, Store, Gift, Sun, Swords, PartyPopper } from 'lucide-react';
 import Link from 'next/link';
-import type { TemplateConfig } from '@/lib/templates';
+import type { TemplateConfig, TemplateId } from '@/lib/templates';
 
-const TEMPLATE_ICONS: Record<string, React.ReactNode> = {
+const TEMPLATE_ICONS: Record<TemplateId, React.ReactNode> = {
   love: <Heart className="w-8 h-8" />,
   gym: <Dumbbell className="w-8 h-8" />,
   food: <Pizza className="w-8 h-8" />,
@@ -25,7 +25,7 @@ const TEMPLATE_ICONS: Record<string, React.ReactNode> = {
   custom: <Wand2 className="w-8 h-8" />,
 };
 
-const CARD_GRADIENTS: Record<string, string> = {
+const CARD_GRADIENTS: Record<TemplateId, string> = {
   love: 'from-pink-500 to-rose-600',
   gym: 'from-orange-500 to-red-600',
   food: 'from-amber-400 to-orange-500',
@@ -44,7 +44,7 @@ const CARD_GRADIENTS: Record<string, string> = {
   custom: 'from-slate-500 to-indigo-600',
 };
 
-const CARD_BG_LIGHT: Record<string, string> = {
+const CARD_BG_LIGHT: Record<TemplateId, string> = {
   love: 'bg-rose-50',
   gym: 'bg-orange-50',
   food: 'bg-amber-50',
