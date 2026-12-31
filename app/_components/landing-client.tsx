@@ -67,6 +67,8 @@ const CARD_BG_LIGHT: Record<TemplateId, string> = {
   custom: 'bg-slate-50',
 };
 
+const FOOTER_SITES = ['thedryice.co.uk', 'thecranehire.co.uk', 'storylocations.com'];
+
 export default function LandingClient({ initialTemplates }: { initialTemplates: TemplateConfig[] }) {
   const [templates, setTemplates] = useState(initialTemplates);
   useEffect(() => setTemplates(sortByDate(new Date())), []);
@@ -245,6 +247,12 @@ export default function LandingClient({ initialTemplates }: { initialTemplates: 
           <p className="text-sm text-gray-500">
             Made for fun questions ✨ · <Link href="/valentines" className="underline">Valentine&apos;s Day</Link> · <Link href="/privacy" className="underline">Privacy</Link>
           </p>
+        </div>
+        <div className="mt-6 flex flex-wrap justify-center sm:justify-start gap-x-4 gap-y-2 text-sm text-gray-500">
+          <span>More sites:</span>
+          {FOOTER_SITES.map((site) => (
+            <a key={site} href={`https://${site}`} className="underline">{site}</a>
+          ))}
         </div>
       </footer>
     </div>
