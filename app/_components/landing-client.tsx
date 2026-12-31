@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Heart, Dumbbell, Pizza, Film, PawPrint, Sparkles, Zap, Wand2, Ghost, Drumstick, UtensilsCrossed, ShoppingBag, TreePine, Store, Gift, Sun, Swords, PartyPopper } from 'lucide-react';
 import Link from 'next/link';
 import type { TemplateConfig, TemplateId } from '@/lib/templates';
+import { sortByDate } from '@/lib/template-order';
 
 const TEMPLATE_ICONS: Record<TemplateId, React.ReactNode> = {
   love: <Heart className="w-8 h-8" />,
@@ -63,7 +64,9 @@ const CARD_BG_LIGHT: Record<TemplateId, string> = {
   custom: 'bg-slate-50',
 };
 
-export default function LandingClient({ templates }: { templates: TemplateConfig[] }) {
+export default function LandingClient({ initialTemplates }: { initialTemplates: TemplateConfig[] }) {
+  const [templates, setTemplates] = useState(initialTemplates);
+  useEffect(() => setTemplates(sortByDate(new Date())), []);
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
 
   return (
@@ -74,7 +77,7 @@ export default function LandingClient({ templates }: { templates: TemplateConfig
           <Link href="/" className="flex items-center gap-2">
             <span className="text-2xl">💬</span>
             <span className="font-display font-bold text-xl tracking-tight bg-gradient-to-r from-indigo-500 to-violet-600 bg-clip-text text-transparent">
-              AskMe
+              YesMakr
             </span>
           </Link>
           <Link
@@ -99,7 +102,7 @@ export default function LandingClient({ templates }: { templates: TemplateConfig
             Ask Anyone, <span className="bg-gradient-to-r from-indigo-500 to-violet-600 bg-clip-text text-transparent">Anything</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            Create a fun, interactive yes/no question page and share it.
+            Create a fun, interactive yes/no question page and share it.{' '}
             <br className="hidden md:block" />
             The <strong>No</strong> button has a mind of its own 😏
           </p>
@@ -234,9 +237,11 @@ export default function LandingClient({ templates }: { templates: TemplateConfig
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="text-xl">💬</span>
-            <span className="font-display font-bold text-gray-700">AskMe</span>
+            <span className="font-display font-bold text-gray-700">YesMakr</span>
           </div>
-          <p className="text-sm text-gray-400">Made for fun questions ✨</p>
+          <p className="text-sm text-gray-500">
+            Made for fun questions ✨ · <Link href="/privacy" className="underline">Privacy</Link>
+          </p>
         </div>
       </footer>
     </div>
